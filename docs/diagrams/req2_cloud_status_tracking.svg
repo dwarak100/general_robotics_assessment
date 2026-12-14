@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="310" viewBox="0 0 920 310" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#666666"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#257de0"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00b894"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#6a4ce2"/></marker>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#dc2626"/></marker>
+  </defs>
+  <rect width="920" height="310" fill="#ffffff"/>
+
+  <text x="20" y="32" font-size="17" font-weight="bold" fill="#191919">Cloud status tracking: live registry, heartbeat watchdog, and cleanup</text>
+  <text x="20" y="52" font-size="12" fill="#666666">WebSocket lifecycle and a 15 s heartbeat watchdog drive online state, live robot_list pushes, and disconnect cleanup.</text>
+
+  <!-- Left: Robot events -->
+  <rect x="20" y="80" width="210" height="210" rx="12" fill="#f7fafe" stroke="#257de0" stroke-width="1.2"/>
+  <text x="34" y="102" font-size="11.5" font-weight="bold" fill="#257de0">Robot WebSocket (/ws)</text>
+
+  <rect x="38" y="118" width="174" height="44" rx="10" fill="#eaf2fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="125" y="138" text-anchor="middle" font-size="11" font-weight="bold" fill="#191919">1. register_robot</text>
+  <text x="125" y="153" text-anchor="middle" font-size="9.5" fill="#666666">rejects duplicate ID</text>
+
+  <rect x="38" y="174" width="174" height="44" rx="10" fill="#f3f0ff" stroke="#6a4ce2" stroke-width="1.5"/>
+  <text x="125" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#191919">2. heartbeat (every 5 s)</text>
+  <text x="125" y="209" text-anchor="middle" font-size="9.5" fill="#666666">keeps timestamp fresh</text>
+
+  <rect x="38" y="230" width="174" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="125" y="250" text-anchor="middle" font-size="11" font-weight="bold" fill="#191919">3. Close or 15 s timeout</text>
+  <text x="125" y="265" text-anchor="middle" font-size="9.5" fill="#666666">stop, drop, or watchdog</text>
+
+  <!-- Center/Right: Cloud Service container -->
+  <rect x="290" y="80" width="610" height="210" rx="12" fill="#f5fcfa" stroke="#00b894" stroke-width="1.2"/>
+  <text x="304" y="102" font-size="11.5" font-weight="bold" fill="#00b894">Cloud Service container (CloudSessionManager)</text>
+
+  <rect x="310" y="118" width="230" height="156" rx="12" fill="#e5f7f2" stroke="#00b894" stroke-width="2"/>
+  <text x="425" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#191919">Robot registry (_robots)</text>
+  <text x="425" y="164" text-anchor="middle" font-size="10.5" fill="#191919">robot_id: "robot_1"</text>
+  <text x="425" y="182" text-anchor="middle" font-size="10.5" fill="#191919">peer_id: "robot:robot_1"</text>
+  <text x="425" y="200" text-anchor="middle" font-size="10.5" fill="#00b894" font-weight="bold">status: online</text>
+  <text x="425" y="218" text-anchor="middle" font-size="10.5" fill="#6a4ce2">last_heartbeat_at (15 s watchdog)</text>
+  <text x="425" y="242" text-anchor="middle" font-size="9.5" fill="#666666">also tracks _connections</text>
+  <text x="425" y="256" text-anchor="middle" font-size="9.5" fill="#666666">and _robot_users set</text>
+
+  <!-- Right side actions inside Cloud -->
+  <rect x="610" y="118" width="270" height="68" rx="12" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.3"/>
+  <text x="745" y="140" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#191919">On list_robots or join/leave</text>
+  <text x="745" y="158" text-anchor="middle" font-size="10" fill="#666666">returns or pushes RobotSummary:</text>
+  <text x="745" y="173" text-anchor="middle" font-size="10" fill="#666666">robot_id, status, has_player</text>
+
+  <rect x="610" y="202" width="270" height="72" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="745" y="222" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#191919">On disconnect (_cleanup_robot)</text>
+  <text x="745" y="239" text-anchor="middle" font-size="10" fill="#666666">1. marks offline, removes robot</text>
+  <text x="745" y="253" text-anchor="middle" font-size="10" fill="#666666">2. sends peer_disconnected + robot_list</text>
+  <text x="745" y="267" text-anchor="middle" font-size="10" fill="#666666">3. stops Player task if running</text>
+
+  <!-- Arrows from Robot events to Registry -->
+  <line x1="212" y1="140" x2="309" y2="140" stroke="#257de0" stroke-width="1.4" marker-end="url(#blue)"/>
+  <text x="260" y="133" text-anchor="middle" font-size="9.5" fill="#257de0">add</text>
+
+  <line x1="212" y1="196" x2="309" y2="196" stroke="#6a4ce2" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#violet)"/>
+  <text x="260" y="189" text-anchor="middle" font-size="9.5" fill="#6a4ce2">update</text>
+
+  <line x1="212" y1="252" x2="309" y2="252" stroke="#dc2626" stroke-width="1.4" marker-end="url(#red)"/>
+  <text x="260" y="245" text-anchor="middle" font-size="9.5" fill="#dc2626">remove</text>
+
+  <!-- Internal arrows inside Cloud -->
+  <line x1="540" y1="152" x2="609" y2="152" stroke="#666666" stroke-width="1.3" marker-end="url(#grey)"/>
+  <text x="574" y="145" text-anchor="middle" font-size="9.5" fill="#666666">reads</text>
+
+  <line x1="540" y1="238" x2="609" y2="238" stroke="#dc2626" stroke-width="1.3" marker-end="url(#red)"/>
+  <text x="574" y="231" text-anchor="middle" font-size="9.5" fill="#dc2626">triggers</text>
+</svg>

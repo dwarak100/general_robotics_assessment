@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#257de0"/></marker>
+    <marker id="blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L0,5 L10,9 z" fill="#257de0"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00b894"/></marker>
+    <marker id="teal-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L0,5 L10,9 z" fill="#00b894"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#6a4ce2"/></marker>
+    <marker id="violet-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L0,5 L10,9 z" fill="#6a4ce2"/></marker>
+  </defs>
+  <rect width="920" height="410" fill="#ffffff"/>
+
+  <text x="20" y="32" font-size="17" font-weight="bold" fill="#191919">Triangle mesh: three direct WebRTC peers carrying seven DataChannel links</text>
+  <text x="20" y="52" font-size="12" fill="#666666">Once ICE and DTLS complete, telemetry, commands, and status bypass Cloud signaling and flow peer to peer over UDP.</text>
+
+  <!-- Top node: Player (Cloud) -->
+  <rect x="315" y="76" width="290" height="84" rx="12" fill="#e5f7f2" stroke="#00b894" stroke-width="2"/>
+  <text x="460" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#191919">Player (Cloud Service)</text>
+  <text x="460" y="119" text-anchor="middle" font-size="10" fill="#666666">peer_id: player:robot_1</text>
+  <text x="460" y="135" text-anchor="middle" font-size="10" fill="#666666">ROS node: /player_robot_1</text>
+  <text x="460" y="150" text-anchor="middle" font-size="9.5" fill="#00b894" font-weight="bold">offerer on both cloud edges</text>
+
+  <!-- Bottom-left node: Robot -->
+  <rect x="40" y="270" width="290" height="90" rx="12" fill="#eaf2fc" stroke="#257de0" stroke-width="2"/>
+  <text x="185" y="294" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#191919">Robot</text>
+  <text x="185" y="313" text-anchor="middle" font-size="10" fill="#666666">peer_id: robot:robot_1</text>
+  <text x="185" y="329" text-anchor="middle" font-size="10" fill="#666666">ROS nodes: /robot_robot_1, /turtlesim</text>
+  <text x="185" y="346" text-anchor="middle" font-size="9.5" fill="#257de0" font-weight="bold">answerer on both robot edges</text>
+
+  <!-- Bottom-right node: User -->
+  <rect x="590" y="270" width="290" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="735" y="294" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#191919">User</text>
+  <text x="735" y="313" text-anchor="middle" font-size="10" fill="#666666">peer_id: user:user_1</text>
+  <text x="735" y="329" text-anchor="middle" font-size="10" fill="#666666">ROS node: /user_user_1</text>
+  <text x="735" y="346" text-anchor="middle" font-size="9.5" fill="#d97706" font-weight="bold">offerer to Robot, answerer to Player</text>
+
+  <!-- Edge 1: Player <-> Robot -->
+  <line x1="360" y1="160" x2="220" y2="269" stroke="#00b894" stroke-width="2.4" marker-start="url(#teal-start)" marker-end="url(#teal)"/>
+  <rect x="128" y="182" width="154" height="46" rx="8" fill="#ffffff" stroke="#00b894" stroke-width="1"/>
+  <text x="205" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="#00b894">WebRTC edge 1 (2 links)</text>
+  <text x="205" y="216" text-anchor="middle" font-size="9.5" fill="#191919">sensor, status</text>
+
+  <!-- Edge 2: Player <-> User -->
+  <line x1="560" y1="160" x2="700" y2="269" stroke="#6a4ce2" stroke-width="2.4" marker-start="url(#violet-start)" marker-end="url(#violet)"/>
+  <rect x="638" y="182" width="154" height="46" rx="8" fill="#ffffff" stroke="#6a4ce2" stroke-width="1"/>
+  <text x="715" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="#6a4ce2">WebRTC edge 2 (2 links)</text>
+  <text x="715" y="216" text-anchor="middle" font-size="9.5" fill="#191919">processed, status</text>
+
+  <!-- Edge 3: Robot <-> User -->
+  <line x1="331" y1="315" x2="589" y2="315" stroke="#257de0" stroke-width="2.4" marker-start="url(#blue-start)" marker-end="url(#blue)"/>
+  <rect x="372" y="292" width="176" height="46" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="1"/>
+  <text x="460" y="310" text-anchor="middle" font-size="10" font-weight="bold" fill="#257de0">WebRTC edge 3 (3 links)</text>
+  <text x="460" y="326" text-anchor="middle" font-size="9.5" fill="#191919">sensor, command, status</text>
+
+  <!-- Center summary note -->
+  <text x="460" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">Direct DTLS / SCTP</text>
+  <text x="460" y="240" text-anchor="middle" font-size="9.5" fill="#666666">signaling server bypassed</text>
+
+  <!-- Footer -->
+  <text x="460" y="392" text-anchor="middle" font-size="10" fill="#666666">Total: 4 logical topics across 7 DataChannel links (verified live via scripts/webrtc_monitor.py over 3 LAN machines).</text>
+</svg>

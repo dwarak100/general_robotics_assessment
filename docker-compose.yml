@@ -1,0 +1,61 @@
+# Host networking: each container binds directly on its machine, so the same file
+# works when the three services run on one computer or on three different ones
+# (run `docker compose up <service>` on each machine). Runtime parameters live in
+# config/*_config.yaml, mounted read-only so editing them needs no rebuild.
+# Runs with Docker on Linux and macOS.
+services:
+  cloud_service:
+    build:
+      context: .
+      target: cloud_service
+    network_mode: host
+    init: true
+    environment:
+      # Distinct domain IDs keep each host-networked container's ros2 CLI daemon
+      # on its own localhost port (11511 + ROS_DOMAIN_ID).
+      - ROS_DOMAIN_ID=1
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./config/system_config.yaml:/app/config/system_config.yaml:ro
+      - ./config/cloud_service_config.yaml:/app/config/cloud_service_config.yaml:ro
+
+  robot:
+    build:
+      context: .
+      target: robot
+    network_mode: host
+    init: true
+    environment:
+      - ROS_DOMAIN_ID=2
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - DISPLAY=${ROBOT_DISPLAY:-${DISPLAY:-:0}}
+      - QT_X11_NO_MITSHM=1
+    # The robot exits when it loses the cloud; Docker restarts it to reconnect.
+    restart: on-failure
+    volumes:
+      - ./config/system_config.yaml:/app/config/system_config.yaml:ro
+      - ./config/robot_config.yaml:/app/config/robot_config.yaml:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+
+  user:
+    build:
+      context: .
+      target: user
+    network_mode: host
+    init: true
+    environment:
+      - ROS_DOMAIN_ID=3
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: on-failure
+    volumes:
+      - ./config/system_config.yaml:/app/config/system_config.yaml:ro
+      - ./config/user_config.yaml:/app/config/user_config.yaml:ro
+
+  # Tests stay on compose's default bridge network so they never bind host ports.
+  test:
+    build:
+      context: .
+      target: test
+    init: true
+    profiles:
+      - test

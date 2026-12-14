@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#666666"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#257de0"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00b894"/></marker>
+    <marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#d97706"/></marker>
+  </defs>
+  <rect width="920" height="320" fill="#ffffff"/>
+
+  <text x="20" y="32" font-size="17" font-weight="bold" fill="#191919">User discovery and connect: ROS 2 Trigger services drive WebSocket control</text>
+  <text x="20" y="52" font-size="12" fill="#666666">User exposes container-local ROS 2 services and registers /user/connect/&lt;id&gt; dynamically from robot_list.</text>
+
+  <!-- User container -->
+  <rect x="20" y="80" width="400" height="220" rx="12" fill="#fffbf5" stroke="#d97706" stroke-width="1.2"/>
+  <text x="34" y="102" font-size="11.5" font-weight="bold" fill="#d97706">User container</text>
+
+  <rect x="38" y="120" width="160" height="128" rx="12" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.3"/>
+  <text x="118" y="142" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#191919">Operator CLI (ROS 2)</text>
+  <text x="118" y="164" text-anchor="middle" font-size="10" fill="#191919">/user/list_robots</text>
+  <text x="118" y="184" text-anchor="middle" font-size="10" fill="#d97706" font-weight="bold">/user/connect/robot_1</text>
+  <text x="118" y="204" text-anchor="middle" font-size="10" fill="#191919">/user/disconnect</text>
+  <text x="118" y="230" text-anchor="middle" font-size="9.5" fill="#666666">Trigger + target_robot param</text>
+
+  <rect x="228" y="120" width="174" height="128" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="315" y="142" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#191919">UserSessionManager</text>
+  <text x="315" y="164" text-anchor="middle" font-size="10" fill="#666666">opens WebSocket (/ws)</text>
+  <text x="315" y="180" text-anchor="middle" font-size="10" fill="#666666">syncs connect services</text>
+  <text x="315" y="196" text-anchor="middle" font-size="10" fill="#666666">from robot_list</text>
+  <text x="315" y="216" text-anchor="middle" font-size="10" fill="#666666">resolves Trigger once all 3</text>
+  <text x="315" y="232" text-anchor="middle" font-size="10" fill="#666666">session channels open</text>
+
+  <line x1="198" y1="184" x2="227" y2="184" stroke="#666666" stroke-width="1.3" marker-end="url(#grey)"/>
+
+  <text x="220" y="282" text-anchor="middle" font-size="10" fill="#666666">before connect: zero robot topics exist in the User ROS 2 graph</text>
+
+  <!-- Cloud container -->
+  <rect x="570" y="80" width="330" height="220" rx="12" fill="#f5fcfa" stroke="#00b894" stroke-width="1.2"/>
+  <text x="584" y="102" font-size="11.5" font-weight="bold" fill="#00b894">Cloud Service container</text>
+
+  <rect x="590" y="120" width="144" height="128" rx="12" fill="#eaf2fc" stroke="#257de0" stroke-width="2"/>
+  <text x="662" y="142" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#191919">CloudSessionManager</text>
+  <text x="662" y="164" text-anchor="middle" font-size="10" fill="#666666">accepts register_user</text>
+  <text x="662" y="182" text-anchor="middle" font-size="10" fill="#666666">pushes live robot_list</text>
+  <text x="662" y="200" text-anchor="middle" font-size="10" fill="#666666">checks max_players</text>
+  <text x="662" y="218" text-anchor="middle" font-size="10" fill="#666666">spawns Player task</text>
+
+  <rect x="756" y="120" width="126" height="128" rx="12" fill="#e5f7f2" stroke="#00b894" stroke-width="2"/>
+  <text x="819" y="142" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#191919">Robot registry</text>
+  <text x="819" y="166" text-anchor="middle" font-size="10" fill="#666666">robot_1</text>
+  <text x="819" y="184" text-anchor="middle" font-size="10" fill="#00b894" font-weight="bold">status = online</text>
+  <text x="819" y="202" text-anchor="middle" font-size="10" fill="#666666">has_player = false</text>
+
+  <line x1="734" y1="184" x2="755" y2="184" stroke="#666666" stroke-width="1.3" marker-end="url(#grey)"/>
+
+  <text x="735" y="282" text-anchor="middle" font-size="10" fill="#666666">unknown robot_id or full capacity replies error</text>
+
+  <!-- WebSocket messages between User and Cloud -->
+  <text x="496" y="126" text-anchor="middle" font-size="9.5" fill="#257de0">1. register_user / registered</text>
+  <line x1="402" y1="132" x2="589" y2="132" stroke="#257de0" stroke-width="1.3" marker-end="url(#blue)"/>
+
+  <text x="496" y="156" text-anchor="middle" font-size="9.5" fill="#d97706">2. list_robots</text>
+  <line x1="402" y1="162" x2="589" y2="162" stroke="#d97706" stroke-width="1.3" marker-end="url(#amber)"/>
+
+  <text x="496" y="182" text-anchor="middle" font-size="9.5" fill="#00b894">3. robot_list ([robot_1])</text>
+  <line x1="590" y1="188" x2="403" y2="188" stroke="#00b894" stroke-width="1.3" marker-end="url(#teal)"/>
+
+  <text x="496" y="212" text-anchor="middle" font-size="9.5" fill="#d97706">4. connect_robot (robot_1)</text>
+  <line x1="402" y1="218" x2="589" y2="218" stroke="#d97706" stroke-width="1.3" marker-end="url(#amber)"/>
+
+  <text x="496" y="238" text-anchor="middle" font-size="9.5" fill="#00b894">5. session_ready (peer IDs)</text>
+  <line x1="590" y1="244" x2="403" y2="244" stroke="#00b894" stroke-width="1.3" marker-end="url(#teal)"/>
+</svg>

@@ -1,0 +1,11 @@
+robot_id: "robot_1"
+heartbeat_interval_s: 5.0
+sensor_period_s: 1.0
+
+simulator:
+  initial_state: 25.5
+  max_linear_speed_mps: 0.5
+  max_angular_speed_rps: 1.5708
+
+ros_topics:
+  turtlesim_cmd_vel: "/turtle1/cmd_vel"

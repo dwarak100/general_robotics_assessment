@@ -1,0 +1,20 @@
+cloud_service:
+  listen_host: "0.0.0.0"
+  host: "general_robotics_assessment-test-cloud_service"
+  port: 8000
+
+webrtc:
+  ice_servers: []
+  metrics_report_interval_s: 1.0
+  max_link_recovery_attempts: 3
+  link_recovery_delay_s: 1.0
+
+ros:
+  qos_depth: 10
+  service_timeout_s: 20.0
+
+ros_topics:
+  sensor_template: "robot/{robot_id}/sensor"
+  command_template: "robot/{robot_id}/command"
+  processed_template: "robot/{robot_id}/processed"
+  status_template: "robot/{robot_id}/status"

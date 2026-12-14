@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#257de0"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00b894"/></marker>
+    <marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#d97706"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#6a4ce2"/></marker>
+    <marker id="violet-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L0,5 L10,9 z" fill="#6a4ce2"/></marker>
+  </defs>
+  <rect width="920" height="400" fill="#ffffff"/>
+
+  <text x="20" y="32" font-size="17" font-weight="bold" fill="#191919">Direct pub/sub: four topics bridged between local ROS 2 and WebRTC</text>
+  <text x="20" y="52" font-size="12" fill="#666666">Telemetry and status use DiagnosticStatus in local ROS 2 and JSON over WebRTC; commands accept JSON or /cmd_vel Twist.</text>
+
+  <!-- Three column containers -->
+  <rect x="20" y="76" width="240" height="260" rx="12" fill="#f7fafe" stroke="#257de0" stroke-width="1.2"/>
+  <text x="140" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#257de0">Robot container</text>
+
+  <rect x="340" y="76" width="240" height="260" rx="12" fill="#f5fcfa" stroke="#00b894" stroke-width="1.2"/>
+  <text x="460" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#00b894">Player (Cloud container)</text>
+
+  <rect x="660" y="76" width="240" height="260" rx="12" fill="#fffbf5" stroke="#d97706" stroke-width="1.2"/>
+  <text x="780" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">User container</text>
+
+  <!-- Lane 1: sensor -->
+  <rect x="36" y="112" width="208" height="42" rx="8" fill="#eaf2fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="140" y="130" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">SensorSimulator (1 Hz)</text>
+  <text x="140" y="145" text-anchor="middle" font-size="9.5" fill="#666666">pub /robot/robot_1/sensor</text>
+
+  <rect x="356" y="112" width="208" height="42" rx="8" fill="#e5f7f2" stroke="#00b894" stroke-width="1.5"/>
+  <text x="460" y="130" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">SensorAnalyzer</text>
+  <text x="460" y="145" text-anchor="middle" font-size="9.5" fill="#666666">adds status: normal / warning</text>
+
+  <rect x="676" y="112" width="208" height="42" rx="8" fill="#ffffff" stroke="#257de0" stroke-width="1.3"/>
+  <text x="780" y="130" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">Raw + Processed ROS 2</text>
+  <text x="780" y="145" text-anchor="middle" font-size="9.5" fill="#666666">/sensor and /processed</text>
+
+  <!-- Sensor arrows: Robot -> Player and Robot -> User (arching cleanly) -->
+  <line x1="244" y1="128" x2="355" y2="128" stroke="#257de0" stroke-width="1.6" marker-end="url(#blue)"/>
+  <text x="300" y="122" text-anchor="middle" font-size="9.5" fill="#257de0">sensor</text>
+
+  <!-- Processed arrow: Player -> User -->
+  <line x1="564" y1="128" x2="675" y2="128" stroke="#00b894" stroke-width="1.6" marker-end="url(#teal)"/>
+  <text x="620" y="122" text-anchor="middle" font-size="9.5" fill="#00b894">processed</text>
+
+  <!-- Direct sensor fanout Robot -> User (dashed path underneath lane 1) -->
+  <path d="M 244,144 L 300,166 L 620,166 L 675,144" fill="none" stroke="#257de0" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#blue)"/>
+  <text x="460" y="162" text-anchor="middle" font-size="9" fill="#257de0">direct sensor fan-out (Robot -&gt; User)</text>
+
+  <!-- Lane 2: command -->
+  <rect x="36" y="186" width="208" height="58" rx="8" fill="#eaf2fc" stroke="#257de0" stroke-width="1.5"/>
+  <text x="140" y="206" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">SimulatedJetBot + turtlesim</text>
+  <text x="140" y="221" text-anchor="middle" font-size="9.5" fill="#666666">executes JSON command</text>
+  <text x="140" y="235" text-anchor="middle" font-size="9.5" fill="#666666">publishes /turtle1/cmd_vel</text>
+
+  <rect x="676" y="186" width="208" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="780" y="206" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">Operator controls</text>
+  <text x="780" y="221" text-anchor="middle" font-size="9.5" fill="#666666">/robot/robot_1/command</text>
+  <text x="780" y="235" text-anchor="middle" font-size="9.5" fill="#666666">or /cmd_vel (teleop Twist)</text>
+
+  <line x1="676" y1="215" x2="245" y2="215" stroke="#d97706" stroke-width="1.8" marker-end="url(#amber)"/>
+  <rect x="364" y="200" width="192" height="24" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1"/>
+  <text x="460" y="216" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#d97706">command (direct, bypasses Cloud)</text>
+
+  <!-- Lane 3: status (Any -> All) -->
+  <rect x="36" y="268" width="208" height="48" rx="8" fill="#f3f0ff" stroke="#6a4ce2" stroke-width="1.5"/>
+  <text x="140" y="288" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">/robot/robot_1/status</text>
+  <text x="140" y="304" text-anchor="middle" font-size="9.5" fill="#666666">command_executed + incoming</text>
+
+  <rect x="356" y="268" width="208" height="48" rx="8" fill="#f3f0ff" stroke="#6a4ce2" stroke-width="1.5"/>
+  <text x="460" y="288" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">/player/robot_1/status</text>
+  <text x="460" y="304" text-anchor="middle" font-size="9.5" fill="#666666">player_ready + broadcasts</text>
+
+  <rect x="676" y="268" width="208" height="48" rx="8" fill="#f3f0ff" stroke="#6a4ce2" stroke-width="1.5"/>
+  <text x="780" y="288" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#191919">/user/status</text>
+  <text x="780" y="304" text-anchor="middle" font-size="9.5" fill="#666666">outbound broadcasts -&gt; peers</text>
+
+  <line x1="245" y1="292" x2="355" y2="292" stroke="#6a4ce2" stroke-width="1.6" marker-start="url(#violet-start)" marker-end="url(#violet)"/>
+  <line x1="565" y1="292" x2="675" y2="292" stroke="#6a4ce2" stroke-width="1.6" marker-start="url(#violet-start)" marker-end="url(#violet)"/>
+  <text x="300" y="284" text-anchor="middle" font-size="9.5" fill="#6a4ce2">status</text>
+  <text x="620" y="284" text-anchor="middle" font-size="9.5" fill="#6a4ce2">status</text>
+
+  <!-- Teardown footer bar -->
+  <rect x="20" y="350" width="880" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="460" y="372" text-anchor="middle" font-size="10.5" fill="#191919"><tspan font-weight="bold">Teardown (/user/disconnect):</tspan> User unpublishes/unsubscribes all robot topics, Robot stops turtlesim, Cloud stops Player task (0 leaked nodes).</text>
+</svg>

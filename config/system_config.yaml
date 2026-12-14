@@ -1,0 +1,24 @@
+cloud_service:
+  # Interface the cloud service binds on its own machine.
+  listen_host: "0.0.0.0"
+  # Address robot and user use to reach the cloud service: 127.0.0.1 when all
+  # three run on one machine, otherwise the cloud machine's IP or DNS name.
+  host: "127.0.0.1"
+  port: 8000
+
+webrtc:
+  # STUN/TURN server URLs; empty for one machine or one LAN.
+  ice_servers: []
+  metrics_report_interval_s: 1.0
+  max_link_recovery_attempts: 3
+  link_recovery_delay_s: 1.0
+
+ros:
+  qos_depth: 10
+  service_timeout_s: 20.0
+
+ros_topics:
+  sensor_template: "robot/{robot_id}/sensor"
+  command_template: "robot/{robot_id}/command"
+  processed_template: "robot/{robot_id}/processed"
+  status_template: "robot/{robot_id}/status"

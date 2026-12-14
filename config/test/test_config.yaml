@@ -1,0 +1,12 @@
+docker_network: "general_robotics_assessment_test_net"
+image_prefix: "general_robotics_assessment"
+startup_wait_s: 4.0
+cli_timeout_s: 20.0
+echo_timeout_s: 5
+settle_wait_s: 1.5
+watcher_ready_wait_s: 1.0
+
+containers:
+  cloud_service: "general_robotics_assessment-test-cloud_service"
+  robot: "general_robotics_assessment-test-robot"
+  user: "general_robotics_assessment-test-user"

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "general-robotics-assessment"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "aiortc==1.17.2",
+    "aiohttp==3.14.5",
+    "pydantic==2.14.4",
+    "PyYAML==6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "mypy==1.14.1",
+    "flake8==7.1.1",
+    "black==24.10.0",
+    "isort==5.13.2",
+    "types-PyYAML==6.0.12.20241230",
+    "docker==7.1.0",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

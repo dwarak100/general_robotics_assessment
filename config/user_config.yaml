@@ -1,0 +1,15 @@
+user_id: "user_1"
+list_robots_timeout_s: 5.0
+connect_timeout_s: 15.0
+
+ros_services:
+  list_robots: "/user/list_robots"
+  disconnect: "/user/disconnect"
+  connect_prefix: "/user/connect"
+
+ros_topics:
+  cmd_vel: "/cmd_vel"
+  status: "/user/status"
+
+ros_parameters:
+  target_robot: "target_robot"
